@@ -17,7 +17,7 @@
 ## 🏆 **HIGHLIGHTS**
 
 - 🏆 **Data Structure & Algorithms** - Solved 500+ DSA problems on Leetcode
-- 🎓 **Academic Excellence** - CGPA: 8.5/10 @ BBDNIIT, Lucknow
+- 🎓 **Academic Excellence** - CGPA: 8.41/10 @ BBDNIIT, Lucknow
 - 🚀 **15+ Real Projects** - Production-ready solutions deployed and scaling
 
 **Full Stack Developer**
