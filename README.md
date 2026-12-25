@@ -1,59 +1,76 @@
-<p align='center'>
-  <a href="#"><img src="images/banner.png"></a>
+<a href="https://portfolio-ebon-tau-66.vercel.app/"><img src="./images/skyline.webp" width="100%" alt="Rounak Gupta, Software Engineer. Visit my portfolio."></a>
+
+<p align="center">
+  <a href="https://portfolio-ebon-tau-66.vercel.app/"><strong>Portfolio</strong></a> ·
+  <a href="https://www.linkedin.com/in/rounak-gupta-256536259/"><strong>LinkedIn</strong></a> ·
+  <a href="mailto:rounakzone6@gmail.com"><strong>Email</strong></a> ·
+  <a href="https://wa.me/917667991277"><strong>WhatsApp</strong></a>
 </p>
 
-## 🔗 **CONNECT**
+I’m a full-stack engineer in India. I build web apps with **TypeScript, React and Node.js**.<br>
+My favorite bugs take two people to reproduce.
 
-<div align="center">
+<details>
+<summary><strong>Who gets the last sari if two people check out at once?</strong></summary>
 
-<a href="https://wa.me/917667991277?text=Hi%20Rounak!%20I%20came%20across%20your%20profile%20and%20would%20like%20to%20connect.%20Let's%20discuss!" target="_blank" rel="noopener noreferrer">[![WhatsApp](https://img.shields.io/badge/-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/917667991277)</a>
-<a href="https://www.linkedin.com/in/rounak-gupta-256536259" target="_blank" rel="noopener noreferrer">[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rounak-gupta-256536259)</a>
-<a href="mailto:rounakzone6@gmail.com" target="_blank" rel="noopener noreferrer">[![Email](https://img.shields.io/badge/-Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rounakzone6@gmail.com)</a>
-<a href="https://portfolio-ebon-tau-66.vercel.app" target="_blank" rel="noopener noreferrer">[![Portfolio](https://img.shields.io/badge/-Portfolio-FF6B6B?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-ebon-tau-66.vercel.app)</a>
-<a href="https://drive.google.com/file/d/1YsmS2kmb341V52_nazstHeA3TOsk5-cJ/view" target="_blank" rel="noopener noreferrer">[![Resume](https://img.shields.io/badge/-Resume-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1YsmS2kmb341V52_nazstHeA3TOsk5-cJ/view)</a>
+A cashier scans the last sari just as a shopper orders it online. Both screens show one left. If each checkout trusts that number, the shop can sell the same sari twice.
 
-</div>
+For [in-store billing](https://github.com/Rounakzone6/anmol_vastralay/blob/1d28bce72f8460f81bf008b74754b0c621f7d18f/anmol-backend/src/routers/pos.router.ts#L449-L468) and [cash on delivery](https://github.com/Rounakzone6/anmol_vastralay/blob/1d28bce72f8460f81bf008b74754b0c621f7d18f/anmol-backend/src/services/order.service.ts#L199-L220), I check and reduce the stock in a single PostgreSQL update.
 
-## 🏆 **HIGHLIGHTS**
+```ts
+const updated = await tx.productVariant.updateMany({
+  where: {
+    id: item.variantId,
+    productId: item.productId,
+    stockQty: { gte: item.quantity },
+  },
+  data: { stockQty: { decrement: item.quantity } },
+});
+```
 
-- 🏆 **Data Structure & Algorithms** - Solved 500+ DSA problems on Leetcode
-- 🎓 **Academic Excellence** - CGPA: 8.41/10 @ BBDNIIT, Lucknow
-- 🚀 **15+ Real Projects** - Production-ready solutions deployed and scaling
+The first transaction to commit gets the sari. The other updates zero rows. I use that result to roll back the second order and return a conflict.
 
-**Full Stack Developer**
+</details>
 
----
+## Selected projects
 
-💼 **Next role could be at your place** - Let's build something amazing together!
+<table>
+  <tr>
+    <td width="25%" align="center">
+      <a href="https://github.com/Rounakzone6/anmol_vastralay"><img src="./images/anmol-vastralay.webp" width="100%" alt="Anmol Vastralay repository"></a>
+    </td>
+    <td>
+      <p><strong><a href="https://github.com/Rounakzone6/anmol_vastralay">Anmol Vastralay</a></strong></p>
+      <p>Online and in-store orders share stock. My <a href="https://github.com/Rounakzone6/anmol_vastralay/blob/1d28bce72f8460f81bf008b74754b0c621f7d18f/anmol-backend/src/services/stock-concurrency.spec.ts#L29-L158">concurrency test</a> starts ten checkouts for the last three saris and expects exactly three sales.</p>
+      <code>Next.js</code> <code>NestJS</code> <code>PostgreSQL</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">
+      <a href="https://github.com/Rounakzone6/Final-Year-Project"><img src="./images/nestify.webp" width="100%" alt="Nestify repository"></a>
+    </td>
+    <td>
+      <p><strong><a href="https://github.com/Rounakzone6/Final-Year-Project">Nestify</a></strong></p>
+      <p>In my final-year project, students can compare hostel rents, filter by meal preference and <a href="https://github.com/Rounakzone6/Final-Year-Project/blob/d4d7cf5f35663d286f191b76f1e90f1c1aec7175/frontend/src/pages/hostel/HostelDetails.jsx#L145-L178">view each hostel on a map</a>.</p>
+      <code>React</code> <code>Express</code> <code>Google Maps</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">
+      <a href="https://github.com/Rounakzone6/ScholarNest"><img src="./images/scholarnest.webp" width="100%" alt="ScholarNest repository"></a>
+    </td>
+    <td>
+      <p><strong><a href="https://github.com/Rounakzone6/ScholarNest">ScholarNest</a></strong></p>
+      <p>Students buy and sell used books on campus. A <a href="https://github.com/Rounakzone6/ScholarNest/blob/6db54fe8da39254ac82e2c97783785812958bdd4/backend/controllers/orderController.js#L10-L32">single MongoDB update</a> keeps two buyers from reserving the same copy.</p>
+      <code>Node.js</code> <code>MongoDB</code> <code>Cloudinary</code>
+    </td>
+  </tr>
+</table>
 
-<div align="center">
+## A little more about me
 
-<a href="https://wa.me/917667991277?text=Hi%20Rounak!%20👋%0A%0AI%20came%20across%20your%20profile%20and%20I'm%20impressed%20by%20your%20work%20in%20Full%20Stack%20Development.%20I'd%20love%20to%20discuss%20a%20potential%20collaboration%20or%20opportunity%20with%20you.%20🚀" target="_blank" rel="noopener noreferrer">[![Let's Talk](https://img.shields.io/badge/%20Let's%20Talk-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=25D366)](https://wa.me/917667991277)</a>
+- **Internship** · I built Salesforce apps with Apex and Lightning Web Components. I used n8n to create invoices in Xero when a deal closed and sync payment updates back to Salesforce.
+- **Problem solving** · I’ve solved [**900+ LeetCode problems**](https://leetcode.com/u/rounakgupta750/) in C++.
+- **Education** · B.Tech in Computer Science and Engineering · BBDNIIT Lucknow, 2026 · CGPA **8.41/10**
 
-</div>
-
----
-
-## 🛠️ **TECH STACK**
-
-| Category | Technologies |
-|:--------:|:-------------|
-| **🤖 GenAI & NLP** | ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white) ![LangGraph](https://img.shields.io/badge/LangGraph-FF6B6B?style=flat-square&logoColor=white) ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black) ![Transformers](https://img.shields.io/badge/Transformers-FFD166?style=flat-square&logoColor=black) ![OpenAI](https://img.shields.io/badge/OpenAI-74AA9C?style=flat-square&logo=openai&logoColor=white) ![Anthropic](https://img.shields.io/badge/Anthropic-Claude-FF8C00?style=flat-square&logoColor=white) ![Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=flat-square&logo=google-gemini&logoColor=white) ![spaCy](https://img.shields.io/badge/spaCy-09A3D5?style=flat-square&logo=spacy&logoColor=white) ![NLTK](https://img.shields.io/badge/NLTK-154360?style=flat-square&logoColor=white) |
-| **⚙️ Backend & APIs** | ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat-square&logo=fastapi&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white) ![REST API](https://img.shields.io/badge/REST%20API-FF6B6B?style=flat-square&logoColor=white) ![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=flat-square&logo=graphql&logoColor=white) ![WebSocket](https://img.shields.io/badge/WebSocket-010101?style=flat-square&logo=socket.io&logoColor=white) ![gRPC](https://img.shields.io/badge/gRPC-4285F4?style=flat-square&logo=google&logoColor=white) |
-| **🗄️ Databases & Storage** | ![PostgreSQL](https://img.shields.io/badge/postgres-%23316192.svg?style=flat-square&logo=postgresql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-00000F?style=flat-square&logo=mysql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white) ![Vector DB](https://img.shields.io/badge/Vector%20DB-Pinecone-4B0082?style=flat-square&logoColor=white) ![ChromaDB](https://img.shields.io/badge/ChromaDB-FF4B4B?style=flat-square&logoColor=white) ![FAISS](https://img.shields.io/badge/FAISS-4285F4?style=flat-square&logo=facebook&logoColor=white) |
-| **🎨 Frontend** | ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white) ![TypeScript](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=F7DF1E) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![Sass](https://img.shields.io/badge/Sass-CC6699?style=flat-square&logo=sass&logoColor=white) |
-| **🛠️ Tools & Utilities** | ![Streamlit](https://img.shields.io/badge/Streamlit-FE4B4B?style=flat-square&logo=streamlit&logoColor=white) ![Gradio](https://img.shields.io/badge/Gradio-FF6B6B?style=flat-square&logoColor=white) ![Git](https://img.shields.io/badge/GIT-E44C30?style=flat-square&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-100000?style=flat-square&logo=github&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white) ![VS Code](https://img.shields.io/badge/PyCharm-000000?style=flat-square&logo=pycharm&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) |
-
-⚡ **Ready to code the future** - Let's create something extraordinary!
-
----
-
-<div align="center">
-
-### 🔒 **Want to see more?**
-
-Much of my best work is in **private repos** (production apps, client projects, and ongoing experiments). I’d love to connect and share more. Reach out and let’s see what we can build together.
-
-<a href="https://wa.me/917667991277?text=Hi%Rounak!%20👋%0A%0AI'd%20love%20to%20connect%20and%20learn%20more%20about%20your%20work.%20Let's%20discuss!%20🚀" target="_blank" rel="noopener noreferrer">[![WhatsApp](https://img.shields.io/badge/Let's_Talk-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=25D366)](https://wa.me/917667991277)</a>
-
-</div>
+I’m open to **backend and full-stack roles**. [Tell me what your team is building](mailto:rounakzone6@gmail.com).
